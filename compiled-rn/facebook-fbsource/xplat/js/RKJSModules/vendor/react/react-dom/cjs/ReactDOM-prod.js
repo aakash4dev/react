@@ -7,7 +7,7 @@
  * @noflow
  * @nolint
  * @preventMunge
- * @generated SignedSource<<d54ec6e9a3a39fa9e357d49765d2902a>>
+ * @generated SignedSource<<1434a4a51625026685001becc2ad41ec>>
  */
 
 "use strict";
@@ -46,6 +46,7 @@ var Internals = {
     findDOMNode: null
   },
   REACT_PORTAL_TYPE = Symbol.for("react.portal"),
+  REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"),
   REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key");
 function createPortal$1(children, containerInfo, implementation) {
   var key =
@@ -72,6 +73,9 @@ function getCrossOriginStringAs(as, input) {
 }
 exports.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE =
   Internals;
+exports.browser = function (reason) {
+  return { $$typeof: REACT_RECOVERABLE_TYPE, _reason: reason };
+};
 exports.createPortal = function (children, container) {
   var key =
     2 < arguments.length && void 0 !== arguments[2] ? arguments[2] : null;
@@ -84,10 +88,16 @@ exports.createPortal = function (children, container) {
     throw Error(formatProdErrorMessage(299));
   return createPortal$1(children, container, null, key);
 };
-exports.flushSync = function () {
-  throw Error(
-    "Expected this build of React to not support legacy mode but it does. This is a bug in React."
-  );
+exports.flushSync = function (fn) {
+  var previousTransition = ReactSharedInternals.T,
+    previousUpdatePriority = Internals.p;
+  try {
+    if (((ReactSharedInternals.T = null), (Internals.p = 2), fn)) return fn();
+  } finally {
+    (ReactSharedInternals.T = previousTransition),
+      (Internals.p = previousUpdatePriority),
+      Internals.d.f();
+  }
 };
 exports.preconnect = function (href, options) {
   "string" === typeof href &&
@@ -218,4 +228,4 @@ exports.useFormState = function (action, initialState, permalink) {
 exports.useFormStatus = function () {
   return ReactSharedInternals.H.useHostTransitionStatus();
 };
-exports.version = "19.3.0-native-fb-e71a6393-20260702";
+exports.version = "19.3.0-native-fb-bd1b10d8-20261211";

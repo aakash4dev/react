@@ -7,7 +7,7 @@
  * @noflow
  * @nolint
  * @preventMunge
- * @generated SignedSource<<ce636f6c7d248bd2c9f33f8b5fc5afdd>>
+ * @generated SignedSource<<c484b691aa3e20c5c4e51339c00458db>>
  */
 
 "use strict";
@@ -334,9 +334,9 @@ __DEV__ &&
         : "object" === typeof node &&
           null !== node &&
           node.$$typeof === REACT_LAZY_TYPE &&
-          ("fulfilled" === node._payload.status
-            ? isValidElement(node._payload.value) &&
-              node._payload.value._store &&
+          ("fulfilled" === node._payload.status &&
+          isValidElement(node._payload.value)
+            ? node._payload.value._store &&
               (node._payload.value._store.validated = 1)
             : node._store && (node._store.validated = 1));
     }
@@ -690,7 +690,7 @@ __DEV__ &&
               ((didWarnAboutMessageChannel = !0),
               "undefined" === typeof MessageChannel &&
                 console.error(
-                  "This browser does not have a MessageChannel implementation, so enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/facebook/react/issues if you encounter this warning."
+                  "This browser does not have a MessageChannel implementation, so enqueuing tasks via await act(async () => ...) will fail. Please file an issue at https://github.com/react/react/issues if you encounter this warning."
                 ));
             var channel = new MessageChannel();
             channel.port1.onmessage = callback;
@@ -821,7 +821,7 @@ __DEV__ &&
       ],
       replaceState: [
         "replaceState",
-        "Refactor your code to use setState instead (see https://github.com/facebook/react/issues/3236)."
+        "Refactor your code to use setState instead (see https://github.com/react/react/issues/3236)."
       ]
     };
     for (fnName in deprecatedAPIs)
@@ -963,30 +963,20 @@ __DEV__ &&
       ReactSharedInternals;
     exports.__COMPILER_RUNTIME = deprecatedAPIs;
     exports.act = function (callback) {
-      var prevIsBatchingLegacy = ReactSharedInternals.isBatchingLegacy,
-        prevActQueue = ReactSharedInternals.actQueue,
+      var prevActQueue = ReactSharedInternals.actQueue,
         prevActScopeDepth = actScopeDepth;
       actScopeDepth++;
       var queue = (ReactSharedInternals.actQueue =
-        null !== prevActQueue ? prevActQueue : []);
-      ReactSharedInternals.isBatchingLegacy = !0;
-      var didAwaitActCall = !1;
+          null !== prevActQueue ? prevActQueue : []),
+        didAwaitActCall = !1;
       try {
-        ReactSharedInternals.didScheduleLegacyUpdate = !1;
         var result = callback();
-        var didScheduleLegacyUpdate =
-          ReactSharedInternals.didScheduleLegacyUpdate;
-        !prevIsBatchingLegacy &&
-          didScheduleLegacyUpdate &&
-          flushActQueue(queue);
-        ReactSharedInternals.isBatchingLegacy = prevIsBatchingLegacy;
       } catch (error) {
         ReactSharedInternals.thrownErrors.push(error);
       }
       if (0 < ReactSharedInternals.thrownErrors.length)
         throw (
-          ((ReactSharedInternals.isBatchingLegacy = prevIsBatchingLegacy),
-          popActScope(prevActQueue, prevActScopeDepth),
+          (popActScope(prevActQueue, prevActScopeDepth),
           (callback = aggregateErrors(ReactSharedInternals.thrownErrors)),
           (ReactSharedInternals.thrownErrors.length = 0),
           callback)
@@ -1479,7 +1469,7 @@ __DEV__ &&
     exports.useTransition = function () {
       return resolveDispatcher().useTransition();
     };
-    exports.version = "19.3.0-native-fb-e71a6393-20260702";
+    exports.version = "19.3.0-native-fb-bd1b10d8-20261211";
     "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ &&
       "function" ===
         typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop &&
